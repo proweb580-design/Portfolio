@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource/archivo-black";
+@import "@fontsource-variable/inter";
+
+@theme {
+  /* Archivo Black has no Cyrillic: Russian glyphs fall back to Inter, pushed to its heaviest weight */
+  --font-display: "Archivo Black", "Inter Variable", "Arial Black", sans-serif;
+  --font-display--font-variation-settings: "wght" 900;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #07070b;
+  --color-panel: #101016;
+  --color-line: #26262e;
+  --color-accent: #f97316;
+}
+
+html { background: var(--color-bg); color: #e8e8ee; scroll-behavior: smooth; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+
+/* silver heading text, as in the reference frames */
+.metal-text {
+  background: linear-gradient(180deg, #fafafa 0%, #a3a3a3 55%, #4b4b4b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.65));
+}
+
+/* in base layer so utilities like outline-none (form fields use a ring instead) can override it */
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+}
+
+/* custom cursor replaces the native one, except where text is typed */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text !important; }
+
+.cursor-blob { width: 28px; height: 28px; transition: width .25s, height .25s, background-color .25s, border-width .25s; }
+.cursor-blob.is-hover { width: 64px; height: 64px; background-color: transparent; border-width: 2px; }
+
+@keyframes mouse-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.mouse-wheel { animation: mouse-wheel 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mouse-wheel { animation: none; }
+}
+
+/* resume page (resume.html) prints as plain black on white */
+@page { margin: 14mm; }
+@media print {
+  html { background: #fff; }
+  .resume, .resume * { color: #111 !important; background: transparent !important; border-color: #d4d4d4 !important; }
+}
