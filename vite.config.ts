@@ -7,9 +7,14 @@ import { POST as contact } from './api/contact.ts'
 const devApi = (): Plugin => ({
   name: 'dev-api',
   configureServer(server) {
-    Object.assign(process.env, loadEnv(server.config.mode, process.cwd(), 'TELEGRAM_'))
+    let loaded: Record<string, string> = {}
     server.middlewares.use('/api/contact', async (req, res) => {
       if (req.method !== 'POST') return void res.writeHead(405).end()
+      // re-read .env on every request so edits apply without a restart;
+      // drop what we set last time first, because loadEnv prefers values already in process.env
+      for (const k in loaded) delete process.env[k]
+      loaded = loadEnv(server.config.mode, process.cwd(), 'TELEGRAM_')
+      Object.assign(process.env, loaded)
       const chunks: Buffer[] = []
       for await (const c of req) chunks.push(c as Buffer)
       const r = await contact(new Request('http://localhost/api/contact', { method: 'POST', body: Buffer.concat(chunks) }))
