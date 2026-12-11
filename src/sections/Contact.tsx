@@ -112,11 +112,10 @@ export default function Contact() {
                 placeholder="Расскажите о своём проекте…"
                 value={values.message}
                 onChange={set('message')}
-                className={`${field} resize-y border-2 border-accent`}
+                className={`${input} resize-y`}
                 {...aria('message')}
               />
               {err('message')}
-              <p className="mt-2 text-xs font-semibold text-neutral-400">Я никому не передам ваши данные. Честное слово!</p>
             </div>
             <div className="flex justify-center">
               <button type="submit" className="group flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:bg-white/5">

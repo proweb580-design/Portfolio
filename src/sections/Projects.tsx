@@ -10,7 +10,7 @@ export default function Projects() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="projects" className="relative min-h-[170vh] px-6 pb-24 pt-24 md:px-10">
+      <section id="projects" className="relative min-h-[130vh] px-6 pb-48 pt-24 md:px-10">
         <motion.h2
           {...reveal()}
           className="metal-text text-center font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-none"
