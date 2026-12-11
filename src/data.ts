@@ -117,12 +117,30 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  { title: 'ИИ-оптимизатор Dockerfile', tag: 'ИИ и DevOps', description: 'Анализирует Dockerfile с помощью LLM и переписывает его в более компактные, быстрые и безопасные multi-stage сборки.', image: '/projects/dockerfile-optimizer.svg', live: '#', source: '#', stack: ['docker', 'nodejs', 'react'] },
-  { title: 'CloudBank: полный DevOps-проект', tag: 'DevOps в банкинге и финансах', description: 'Сквозной CI/CD для банковского приложения: сборка, тесты, контейнеризация и деплой в Kubernetes с мониторингом.', image: '/projects/cloudbank-devops.svg', live: '#', source: '#', stack: ['docker', 'aws', 'linux', 'git'] },
-  { title: 'Моё портфолио', tag: 'Портфолио', description: 'Этот сайт: интерактивное портфолио с 3D-клавиатурой на React Three Fiber.', image: '/projects/portfolio.svg', live: '#', source: '#', stack: ['react', 'ts', 'tailwind'] },
-  { title: 'Умная парковка', tag: 'IoT', description: 'Ультразвуковые датчики и микроконтроллер в реальном времени отмечают свободные места на живой карте.', image: '/projects/smart-parking.svg', live: '#', source: '#', stack: ['js', 'nodejs', 'firebase'] },
-  { title: 'Трекер откликов на вакансии', tag: 'Full stack', description: 'Канбан-доска для откликов на вакансии с напоминаниями, заметками и статистикой собеседований.', image: '/projects/job-tracker.svg', live: '#', source: '#', stack: ['nextjs', 'postgres', 'tailwind'] },
-  { title: 'Лендинг для студии', tag: 'Веб-разработка', description: 'Смелый анимированный лендинг для креативной студии с идеальным баллом в Lighthouse.', image: '/projects/studio-landing.svg', live: '#', source: '#', stack: ['html', 'css', 'js'] },
+  {
+    title: 'VoltMaster',
+    tag: 'Сайт для бизнеса',
+    description: 'Сайт компании по электромонтажу в Ташкенте на русском и узбекском. Услуги, гарантия и форма заявки с выбором услуги, типа объекта и адреса — мастер перезванивает клиенту.',
+    image: '/projects/voltmaster.webp',
+    live: 'https://voltmaster-uz.vercel.app/',
+    stack: ['nextjs', 'react', 'vercel'],
+  },
+  {
+    title: 'Ashen',
+    tag: 'Интернет-магазин',
+    description: 'Магазин одежды: сайт и Telegram Mini App. Каталог коллекций, избранное, корзина, личный кабинет, тёмная тема, таймер до следующего дропа и оплата картами Uzcard, Humo и через Payme.',
+    image: '/projects/ashen.webp',
+    live: 'https://market3-web.vercel.app/',
+    stack: ['nextjs', 'react', 'tailwind', 'vercel'],
+  },
+  {
+    title: 'Lavah',
+    tag: 'Доставка еды',
+    description: 'Сервис доставки бургеров и лавашей по Ташкенту. Меню с поиском, комбо и акции с промокодами, корзина, избранное, вход по SMS-коду, сохранённые адреса и оплата картой.',
+    image: '/projects/lavah.webp',
+    live: 'https://lavah-seven.vercel.app/',
+    stack: ['nextjs', 'react', 'vercel'],
+  },
 ]
 
 export type Service = {
