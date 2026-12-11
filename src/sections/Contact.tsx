@@ -23,11 +23,12 @@ const input = `${field} border border-white/10 focus:border-accent`
 export default function Contact() {
   const [values, setValues] = useState<Record<Field, string>>({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
-  const [toast, setToast] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+  const [sending, setSending] = useState(false)
 
   useEffect(() => {
     if (!toast) return
-    const t = setTimeout(() => setToast(false), 3000)
+    const t = setTimeout(() => setToast(null), 4000)
     return () => clearTimeout(t)
   }, [toast])
 
@@ -36,8 +37,9 @@ export default function Contact() {
     if (errors[f]) setErrors((er) => ({ ...er, [f]: undefined }))
   }
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (sending) return
     const errs = validate(values)
     setErrors(errs)
     const first = (Object.keys(errs) as Field[])[0]
@@ -46,11 +48,22 @@ export default function Contact() {
       return
     }
 
-    const email = values.email.trim()
-    const text = `Привет! Меня зовут ${values.name.trim()}${email ? ` (${email})` : ''}.\n\n${values.message.trim()}`
-    // t.me/<user>?text= opens the chat with the message pre-typed; the visitor presses Send in Telegram
-    window.open(`${config.socials.telegram}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
-    setToast(true)
+    setSending(true)
+    try {
+      const website = new FormData(e.currentTarget).get('website') ?? ''
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...values, website }),
+      })
+      if (!r.ok) throw new Error(String(r.status))
+      setValues({ name: '', email: '', message: '' })
+      setToast('Заявка отправлена! Скоро отвечу.')
+    } catch {
+      setToast('Не получилось отправить. Напишите мне в Telegram.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const err = (f: Field) =>
@@ -89,14 +102,14 @@ export default function Contact() {
                 <label htmlFor="contact-name" className="mb-1.5 block text-sm font-bold text-white">
                   Имя
                 </label>
-                <input id="contact-name" name="name" autoComplete="name" required placeholder="Ваше имя" value={values.name} onChange={set('name')} className={input} {...aria('name')} />
+                <input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder="Ваше имя" value={values.name} onChange={set('name')} className={input} {...aria('name')} />
                 {err('name')}
               </div>
               <div>
                 <label htmlFor="contact-email" className="mb-1.5 block text-sm font-bold text-white">
                   Почта
                 </label>
-                <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={values.email} onChange={set('email')} className={input} {...aria('email')} />
+                <input id="contact-email" name="email" type="email" autoComplete="email" maxLength={200} placeholder="you@example.com" value={values.email} onChange={set('email')} className={input} {...aria('email')} />
                 {err('email')}
               </div>
             </div>
@@ -109,6 +122,7 @@ export default function Contact() {
                 name="message"
                 rows={4}
                 required
+                maxLength={3000}
                 placeholder="Расскажите о своём проекте…"
                 value={values.message}
                 onChange={set('message')}
@@ -117,9 +131,15 @@ export default function Contact() {
               />
               {err('message')}
             </div>
+            {/* honeypot: hidden from people, bots fill it in */}
+            <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="flex justify-center">
-              <button type="submit" className="group flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:bg-white/5">
-                Отправить
+              <button
+                type="submit"
+                disabled={sending}
+                className="group flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition hover:bg-white/5 disabled:opacity-60"
+              >
+                {sending ? 'Отправляю…' : 'Отправить'}
                 <span aria-hidden="true" className="transition group-hover:translate-x-1">
                   ›
                 </span>
@@ -139,7 +159,7 @@ export default function Contact() {
                 exit={{ opacity: 0, y: 16 }}
                 className="rounded-full border border-white/15 bg-panel px-5 py-2.5 text-sm font-semibold text-white shadow-xl"
               >
-                Открываю Telegram…
+                {toast}
               </motion.p>
             )}
           </AnimatePresence>
