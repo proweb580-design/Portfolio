@@ -1,9 +1,7 @@
 // Vercel Function: POST /api/contact — forwards the contact form to the owner's Telegram via a bot.
 // Needs TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (see .env.example). In dev, vite.config.ts serves this same handler.
 
-const LIMITS = { name: 100, message: 3000 }
-// +998 90 123-45-67 and the like: digits with optional +, spaces, dashes, brackets
-const phoneOk = (p: string) => p.length <= 30 && /^\+?[\d\s()-]+$/.test(p) && p.replace(/\D/g, '').length >= 9 && p.replace(/\D/g, '').length <= 15
+const LIMITS = { name: 100, contact: 100, message: 3000 }
 
 const json = (status: number, body: object) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
@@ -21,16 +19,16 @@ export async function POST(request: Request): Promise<Response> {
   if (!data || typeof data !== 'object') return json(400, { ok: false, error: 'bad_json' })
   const str = (k: string) => (typeof data[k] === 'string' ? (data[k] as string).trim() : '')
   const name = str('name')
-  const phone = str('phone')
+  const contact = str('contact')
   const message = str('message')
 
   // bots fill the hidden "website" field; pretend success so they don't retry
   if (str('website')) return json(200, { ok: true })
   if (!name || !message || name.length > LIMITS.name || message.length > LIMITS.message) return json(400, { ok: false, error: 'invalid' })
-  if (!phoneOk(phone)) return json(400, { ok: false, error: 'invalid' })
+  if (!contact || contact.length > LIMITS.contact) return json(400, { ok: false, error: 'invalid' })
 
   // plain text (no parse_mode): whatever the visitor typed is shown as is, nothing to escape
-  const text = `📩 Новая заявка с сайта\n\nИмя: ${name}\nТелефон: ${phone}\n\n${message}`
+  const text = `📩 Новая заявка с сайта\n\nИмя: ${name}\nСвязь: ${contact}\n\n${message}`
   const tg = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

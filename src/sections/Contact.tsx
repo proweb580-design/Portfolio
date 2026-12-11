@@ -4,17 +4,14 @@ import { config } from '../data'
 import Socials from '../components/Socials'
 import { reveal } from '../components/motion'
 
-type Field = 'name' | 'phone' | 'message'
+type Field = 'name' | 'contact' | 'message'
 type Errors = Partial<Record<Field, string>>
 
-// +998 90 123-45-67 and the like: digits with optional +, spaces, dashes, brackets
-const phoneOk = (p: string) => p.length <= 30 && /^\+?[\d\s()-]+$/.test(p) && p.replace(/\D/g, '').length >= 9 && p.replace(/\D/g, '').length <= 15
 
 function validate(v: Record<Field, string>): Errors {
   const e: Errors = {}
   if (!v.name.trim()) e.name = 'Пожалуйста, укажите имя.'
-  if (!v.phone.trim()) e.phone = 'Пожалуйста, укажите номер телефона.'
-  else if (!phoneOk(v.phone.trim())) e.phone = 'Похоже, в номере ошибка.'
+  if (!v.contact.trim()) e.contact = 'Пожалуйста, укажите, как с вами связаться.'
   if (!v.message.trim()) e.message = 'Пожалуйста, напишите пару слов.'
   return e
 }
@@ -23,7 +20,7 @@ const field = 'w-full rounded-md bg-[#111] px-3 py-2.5 text-sm text-white placeh
 const input = `${field} border border-white/10 focus:border-accent`
 
 export default function Contact() {
-  const [values, setValues] = useState<Record<Field, string>>({ name: '', phone: '', message: '' })
+  const [values, setValues] = useState<Record<Field, string>>({ name: '', contact: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
   const [toast, setToast] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
@@ -59,7 +56,7 @@ export default function Contact() {
         body: JSON.stringify({ ...values, website }),
       })
       if (!r.ok) throw new Error(String(r.status))
-      setValues({ name: '', phone: '', message: '' })
+      setValues({ name: '', contact: '', message: '' })
       setToast('Заявка отправлена! Скоро отвечу.')
     } catch {
       setToast('Не получилось отправить. Напишите мне в Telegram.')
@@ -99,7 +96,7 @@ export default function Contact() {
           </p>
 
           <form noValidate onSubmit={onSubmit} className="mt-8 space-y-5">
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5">
               <div>
                 <label htmlFor="contact-name" className="mb-1.5 block text-sm font-bold text-white">
                   Имя
@@ -108,11 +105,11 @@ export default function Contact() {
                 {err('name')}
               </div>
               <div>
-                <label htmlFor="contact-phone" className="mb-1.5 block text-sm font-bold text-white">
-                  Телефон
+                <label htmlFor="contact-contact" className="mb-1.5 block text-sm font-bold text-white">
+                  Как с вами связаться
                 </label>
-                <input id="contact-phone" name="phone" type="tel" autoComplete="tel" required maxLength={30} placeholder="+998 90 123-45-67" value={values.phone} onChange={set('phone')} className={input} {...aria('phone')} />
-                {err('phone')}
+                <input id="contact-contact" name="contact" required maxLength={100} placeholder="Телефон, Telegram или email" value={values.contact} onChange={set('contact')} className={input} {...aria('contact')} />
+                {err('contact')}
               </div>
             </div>
             <div>
