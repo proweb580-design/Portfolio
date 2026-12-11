@@ -4,15 +4,17 @@ import { config } from '../data'
 import Socials from '../components/Socials'
 import { reveal } from '../components/motion'
 
-type Field = 'name' | 'email' | 'message'
+type Field = 'name' | 'phone' | 'message'
 type Errors = Partial<Record<Field, string>>
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// +998 90 123-45-67 and the like: digits with optional +, spaces, dashes, brackets
+const phoneOk = (p: string) => p.length <= 30 && /^\+?[\d\s()-]+$/.test(p) && p.replace(/\D/g, '').length >= 9 && p.replace(/\D/g, '').length <= 15
 
 function validate(v: Record<Field, string>): Errors {
   const e: Errors = {}
   if (!v.name.trim()) e.name = 'Пожалуйста, укажите имя.'
-  if (v.email.trim() && !EMAIL_RE.test(v.email.trim())) e.email = 'Похоже, в адресе почты ошибка.'
+  if (!v.phone.trim()) e.phone = 'Пожалуйста, укажите номер телефона.'
+  else if (!phoneOk(v.phone.trim())) e.phone = 'Похоже, в номере ошибка.'
   if (!v.message.trim()) e.message = 'Пожалуйста, напишите пару слов.'
   return e
 }
@@ -21,7 +23,7 @@ const field = 'w-full rounded-md bg-[#111] px-3 py-2.5 text-sm text-white placeh
 const input = `${field} border border-white/10 focus:border-accent`
 
 export default function Contact() {
-  const [values, setValues] = useState<Record<Field, string>>({ name: '', email: '', message: '' })
+  const [values, setValues] = useState<Record<Field, string>>({ name: '', phone: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
   const [toast, setToast] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
@@ -57,7 +59,7 @@ export default function Contact() {
         body: JSON.stringify({ ...values, website }),
       })
       if (!r.ok) throw new Error(String(r.status))
-      setValues({ name: '', email: '', message: '' })
+      setValues({ name: '', phone: '', message: '' })
       setToast('Заявка отправлена! Скоро отвечу.')
     } catch {
       setToast('Не получилось отправить. Напишите мне в Telegram.')
@@ -106,11 +108,11 @@ export default function Contact() {
                 {err('name')}
               </div>
               <div>
-                <label htmlFor="contact-email" className="mb-1.5 block text-sm font-bold text-white">
-                  Почта
+                <label htmlFor="contact-phone" className="mb-1.5 block text-sm font-bold text-white">
+                  Телефон
                 </label>
-                <input id="contact-email" name="email" type="email" autoComplete="email" maxLength={200} placeholder="you@example.com" value={values.email} onChange={set('email')} className={input} {...aria('email')} />
-                {err('email')}
+                <input id="contact-phone" name="phone" type="tel" autoComplete="tel" required maxLength={30} placeholder="+998 90 123-45-67" value={values.phone} onChange={set('phone')} className={input} {...aria('phone')} />
+                {err('phone')}
               </div>
             </div>
             <div>
