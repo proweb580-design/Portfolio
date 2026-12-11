@@ -42,14 +42,6 @@ export default function Header() {
               {l.label}
             </a>
           ))}
-          <a
-            href={config.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-full bg-white px-5 py-2 text-sm font-bold text-black transition hover:bg-neutral-200"
-          >
-            Резюме
-          </a>
         </nav>
 
         <button
@@ -73,14 +65,6 @@ export default function Header() {
               {l.label}
             </a>
           ))}
-          <a
-            href={config.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2 rounded-full bg-white px-5 py-3 text-center text-sm font-bold text-black"
-          >
-            Резюме
-          </a>
         </nav>
       )}
     </header>

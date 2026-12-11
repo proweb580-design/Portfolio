@@ -45,14 +45,6 @@ export default function Hero() {
             <p className="mt-6 text-lg font-bold text-neutral-200 md:text-xl">{config.role}</p>
             <p className="mx-auto mt-2 max-w-md text-neutral-400 md:mx-0">{config.tagline}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
-              <a
-                href={config.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white transition hover:border-white hover:bg-white/5"
-              >
-                Резюме
-              </a>
               <a href="#contact" className="rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition hover:bg-neutral-200">
                 Нанять меня
               </a>
