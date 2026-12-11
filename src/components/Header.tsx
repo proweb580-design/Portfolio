@@ -33,7 +33,7 @@ export default function Header() {
             {config.firstName[0]}
             {config.lastName[0]}
           </span>
-          <span className="hidden font-display text-sm tracking-wide text-neutral-200 sm:block">{config.name}</span>
+          <span className="hidden font-display text-sm tracking-wide text-neutral-200 sm:block">{config.roleEn}</span>
         </a>
 
         <nav aria-label="Основное меню" className="hidden items-center gap-8 md:flex">

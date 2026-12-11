@@ -5,6 +5,8 @@ export const config = {
   firstName: 'Ахат',
   lastName: 'Арипов',
   role: 'AI-разработчик и веб-разработчик',
+  /** header, next to the initials */
+  roleEn: 'AI & Web Developer',
   /** hero: «Разрабатываю …» cycles through these */
   builds: ['сайты', 'лендинги', 'веб-приложения', 'CRM-системы', 'Telegram-ботов', 'AI-агентов'],
   tagline: 'Создаю сайты, лендинги и веб-приложения с помощью современных ИИ-инструментов.',
